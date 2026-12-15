@@ -1,0 +1,273 @@
+/* /0to60 layout tweaks on top of /linkedin/linkedin.css.
+   Color for this page only lives under .qb060-page.qb060-theme. */
+
+.qb060-page .btn {
+  text-wrap: balance;
+  white-space: normal;
+}
+/* Signup submit only. Field margin and this margin do not collapse, so 16px
+   is added to the previous gap. The hero rule already had 0.35rem. */
+.qb060-page .signup-form .js-submit {
+  margin-top: 16px;
+  border-radius: 8px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.qb060-page .signup-card-hero .signup-form .js-submit {
+  margin-top: calc(0.35rem + 16px);
+}
+/* Holds the last two words together where text-wrap: pretty would break a non-breaking space. */
+.qb060-page .nowrap { white-space: nowrap; }
+
+.qb060-page .linkedin-header .brand { flex-shrink: 1; min-width: 0; }
+.qb060-page .brand-stack,
+.qb060-page .brand-text,
+.qb060-page .brand-eyebrow { min-width: 0; }
+.qb060-page .brand-eyebrow { white-space: normal; }
+
+.form-promise {
+  margin: 0 0 0.95rem;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+.qb060-page .signup-card-hero .form-promise { color: var(--line-on-navy); }
+.qb060-page .signup-card-full .form-promise { color: var(--ink); }
+
+.qb060-page .library-lead {
+  margin: 0 0 2rem;
+  max-width: 42rem;
+  font-size: 1.125rem;
+  color: var(--muted-on-paper);
+}
+
+.qb-library {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  gap: 2.5rem;
+  align-items: start;
+}
+.qb-library > * { min-width: 0; }
+
+.qb060-page .book-links .btn {
+  max-width: 100%;
+  text-align: center;
+}
+
+.workbook-card {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.25rem 1.35rem;
+}
+.workbook-card h3 {
+  font-size: 1.45rem;
+  margin-bottom: 0.7rem;
+  color: var(--ink);
+}
+.workbook-card p { margin: 0 0 0.85rem; }
+.workbook-cover {
+  aspect-ratio: 900 / 1440;
+  width: min(100%, 11rem);
+  margin: 0 0 1rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1rem;
+  background: #E7E3D8;
+  color: #14171F;
+  border: 1px dashed #8A93A6;
+  border-radius: 0.35rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.workbook-note {
+  color: var(--muted-on-paper);
+  font-size: 0.92rem;
+}
+.qb060-page .workbook-card .book-price-line {
+  color: #4A5160;
+  margin-bottom: 0.35rem;
+}
+.qb060-page .btn-workbook[disabled],
+.qb060-page .btn-workbook:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+  width: 100%;
+  background: #E7E3D8;
+  color: #14171F;
+  border-color: #8A93A6;
+}
+
+.qb060-page .hero-audience a {
+  color: #B8FFD4;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+.qb060-page .hero-audience a:hover,
+.qb060-page .hero-audience a:focus-visible {
+  color: #fff;
+}
+
+/* White cards keep dark text when the section behind them is blue. */
+.qb060-page .objectives-list li,
+.qb060-page .how-list li {
+  color: #14171F;
+}
+
+/* Long video cells must wrap. Linkedin.css nowraps the third column. */
+.qb060-page .outline-table { table-layout: fixed; }
+.qb060-page .outline-table th:nth-child(1) { width: 4.5rem; }
+.qb060-page .outline-table th:nth-child(2),
+.qb060-page .outline-table td:nth-child(2) { width: 22%; }
+.qb060-page .outline-table th:nth-child(3),
+.qb060-page .outline-table td:nth-child(3) {
+  width: 39%;
+  white-space: normal;
+}
+.qb060-page .outline-table td,
+.qb060-page .outline-table th {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 980px) {
+  .qb-library { grid-template-columns: 1fr; }
+  .workbook-card { max-width: 28rem; }
+}
+
+@media (max-width: 720px) {
+  .qb060-page .outline-table { table-layout: auto; }
+  .qb060-page .outline-table th,
+  .qb060-page .outline-table td,
+  .qb060-page .outline-table th:nth-child(2),
+  .qb060-page .outline-table td:nth-child(2),
+  .qb060-page .outline-table th:nth-child(3),
+  .qb060-page .outline-table td:nth-child(3),
+  .qb060-page .outline-table th:nth-child(4),
+  .qb060-page .outline-table td:nth-child(4) {
+    width: auto;
+    white-space: normal;
+  }
+  .qb060-page .outline-table tbody th::before { content: "Unit "; }
+  .qb060-page .outline-table tr.outline-after th::before { content: none; }
+  .qb060-page .outline-table td:nth-child(3) {
+    font-family: inherit;
+    font-size: 0.98rem;
+    color: var(--line-on-navy);
+    letter-spacing: 0;
+  }
+  .qb060-page .outline-table td:nth-child(3)::before,
+  .qb060-page .outline-table td:nth-child(4)::before {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 0.68rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .qb060-page .outline-table td:nth-child(3)::before { content: "Videos and\00a0labs"; }
+  .qb060-page .outline-table td:nth-child(4)::before { content: "You’ll be able\00a0to"; }
+}
+
+/* Poster palette, sampled from the Cognitive Qubit image:
+   flat field #223778, header band #172141, highlight green #46DC78. */
+.qb060-page.qb060-theme {
+  background: #223778;
+  color: #F4F7FB;
+}
+.qb060-page.qb060-theme .site-header {
+  background: rgba(23, 33, 65, 0.94);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+.qb060-page.qb060-theme .linkedin-hero {
+  background: #223778;
+}
+.qb060-page.qb060-theme .section-paper {
+  background: #223778;
+  color: #F4F7FB;
+}
+.qb060-page.qb060-theme .section-navy {
+  background: #1A2C64;
+  color: #F4F7FB;
+}
+.qb060-page.qb060-theme .site-footer {
+  background: #172141;
+}
+.qb060-page.qb060-theme .mobile-cta {
+  background: rgba(23, 33, 65, 0.96);
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+.qb060-page.qb060-theme .kicker,
+.qb060-page.qb060-theme .hero-audience .aud-field,
+.qb060-page.qb060-theme .outline-table thead th,
+.qb060-page.qb060-theme .outline-table tbody th {
+  color: #7CFFB2;
+}
+.qb060-page.qb060-theme .outline-table thead th {
+  border-bottom-color: rgba(124, 255, 178, 0.45);
+}
+.qb060-page.qb060-theme .hero-tagline { color: #F4F7FB; }
+.qb060-page.qb060-theme .library-lead,
+.qb060-page.qb060-theme .section-paper .section-lead,
+.qb060-page.qb060-theme .book-copy .book-price-line {
+  color: #D6DCF0;
+}
+.qb060-page.qb060-theme .hero-art::before {
+  background:
+    radial-gradient(ellipse 36% 48% at 50% 46%,
+      rgba(210, 245, 255, 0.5) 0%,
+      rgba(120, 170, 255, 0.28) 22%,
+      rgba(34, 55, 120, 0) 64%),
+    radial-gradient(ellipse 24% 34% at 64% 48%,
+      rgba(70, 220, 120, 0.34) 0%,
+      rgba(70, 220, 120, 0) 68%),
+    radial-gradient(ellipse 52% 62% at 48% 50%,
+      rgba(90, 130, 230, 0.2) 0%,
+      rgba(34, 55, 120, 0) 70%);
+}
+.qb060-page.qb060-theme .signup-card-hero {
+  background: rgba(23, 33, 65, 0.9);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.qb060-page.qb060-theme .btn-primary,
+.qb060-page.qb060-theme a.btn-primary {
+  background: #46DC78;
+  border-color: #46DC78;
+  color: #14171F;
+}
+.qb060-page.qb060-theme .btn-primary:hover,
+.qb060-page.qb060-theme a.btn-primary:hover,
+.qb060-page.qb060-theme .btn-primary:focus-visible,
+.qb060-page.qb060-theme a.btn-primary:focus-visible {
+  background: #6AE896;
+  border-color: #6AE896;
+  color: #14171F;
+}
+.qb060-page.qb060-theme .signup-form .btn[disabled],
+.qb060-page.qb060-theme .signup-form .btn:disabled {
+  background: #46DC78;
+  border-color: #46DC78;
+  color: #14171F;
+}
+.qb060-page.qb060-theme .btn-ghost-on-paper {
+  color: #F4F7FB;
+  border-color: rgba(244, 247, 251, 0.85);
+}
+.qb060-page.qb060-theme .btn-ghost-on-paper:hover,
+.qb060-page.qb060-theme .btn-ghost-on-paper:focus-visible {
+  background: #46DC78;
+  color: #14171F;
+  border-color: #46DC78;
+}
+.qb060-page.qb060-theme .objectives-list li::before { color: #1A2C64; }
+.qb060-page.qb060-theme .how-list li,
+.qb060-page.qb060-theme .metaphor-note {
+  border-left-color: #46DC78;
+}
+.qb060-page.qb060-theme .workbook-card { border-top: 4px solid #46DC78; }
+.qb060-page.qb060-theme .outline-table td:nth-child(3)::before,
+.qb060-page.qb060-theme .outline-table td:nth-child(4)::before {
+  color: #7CFFB2;
+}
+.qb060-page.qb060-theme .signup-card-hero .thanks-state a { color: #B8FFD4; }

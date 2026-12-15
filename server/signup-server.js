@@ -2,11 +2,11 @@
 "use strict";
 
 /**
- * Same-origin signup API for /linkedin and /certification.
+ * Same-origin signup API for /linkedin, /certification, and /0to60.
  * POST /api/linkedin-signup — validate, append one JSON line to SIGNUP_STORE
  * (default /data/signups.jsonl), then optionally forward to the planned BGP
  * CRM intake if BGP_INTAKE_URL and BGP_INTAKE_SECRET are set.
- * Each record is tagged source "linkedin" or "certification".
+ * Each record is tagged source "linkedin", "certification", or "qb060".
  *
  * The browser response succeeds only after the local write succeeds.
  * Forward success or failure is recorded on the stored line; a forward
@@ -57,14 +57,23 @@ const SOURCE_CONFIG = {
     consentText:
       "I agree to be contacted by Ovädeus LLC about the Quantum Beliefs Certificate Program and related course information. I can unsubscribe at any time.",
   },
+  qb060: {
+    source: "qb060",
+    landingPath: "/0to60",
+    consentVersion: "qb-0to60-v1",
+    consentText:
+      "I agree to be contacted by Ovädeus LLC about free access to Quantum Beliefs, 0 to 60 and related course information. I can unsubscribe at any time.",
+  },
 };
 
 function resolveSource(payload) {
   const raw = typeof payload.source === "string" ? payload.source.trim().toLowerCase() : "";
   if (raw === "linkedin" || raw === "qb-linkedin") return "linkedin";
   if (raw === "certification") return "certification";
+  if (raw === "qb060" || raw === "0to60") return "qb060";
   const landing = typeof payload.landing_path === "string" ? payload.landing_path.trim() : "";
   if (landing === "/certification" || landing.startsWith("/certification/")) return "certification";
+  if (landing === "/0to60" || landing.startsWith("/0to60/")) return "qb060";
   return "linkedin";
 }
 
@@ -200,8 +209,9 @@ function parseAndValidate(raw) {
 
   const name = typeof payload.name === "string" ? payload.name.trim() : "";
   if (name.length > MAX_NAME) return { ok: false, status: 400 };
-  // Name is required on /linkedin (the default source); /certification keeps it optional.
-  if (resolveSource(payload) === "linkedin" && !name) return { ok: false, status: 400 };
+  const sourceKey = resolveSource(payload);
+  // Name is required on /linkedin and /0to60; /certification keeps it optional.
+  if ((sourceKey === "linkedin" || sourceKey === "qb060") && !name) return { ok: false, status: 400 };
 
   const landing_path = typeof payload.landing_path === "string" ? payload.landing_path.trim() : "";
   if (landing_path.length > MAX_LANDING) return { ok: false, status: 400 };
@@ -216,7 +226,6 @@ function parseAndValidate(raw) {
     utm[key] = value;
   }
 
-  const sourceKey = resolveSource(payload);
   const sourceCfg = SOURCE_CONFIG[sourceKey];
 
   return {
