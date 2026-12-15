@@ -5,6 +5,17 @@
   text-wrap: balance;
   white-space: normal;
 }
+/* Signup submit only. Field margin and this margin do not collapse, so 16px
+   is added to the previous gap. The hero rule already had 0.35rem. */
+.qb060-page .signup-form .js-submit {
+  margin-top: 16px;
+  border-radius: 8px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.qb060-page .signup-card-hero .signup-form .js-submit {
+  margin-top: calc(0.35rem + 16px);
+}
 /* Holds the last two words together where text-wrap: pretty would break a non-breaking space. */
 .qb060-page .nowrap { white-space: nowrap; }
 
