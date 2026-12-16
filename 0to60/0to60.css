@@ -89,19 +89,14 @@
 }
 .workbook-card p { margin: 0 0 0.85rem; }
 .workbook-cover {
-  aspect-ratio: 900 / 1440;
+  display: block;
   width: min(100%, 11rem);
+  height: auto;
   margin: 0 0 1rem;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 1rem;
-  background: #E7E3D8;
-  color: #14171F;
-  border: 1px dashed #8A93A6;
-  border-radius: 0.35rem;
-  font-weight: 650;
-  line-height: 1.35;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 .workbook-note {
   color: var(--muted-on-paper);
