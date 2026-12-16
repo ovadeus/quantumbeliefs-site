@@ -278,22 +278,6 @@ a.btn-ghost:focus-visible,
 }
 .btn-lg { padding: 0.9rem 1.4rem; font-size: 1.02rem; }
 .btn-nav { padding: 0.55rem 0.95rem; font-size: 0.88rem; white-space: nowrap; }
-.btn-disabled,
-a.btn-disabled,
-span.btn-disabled {
-  background: transparent;
-  color: var(--muted-on-paper);
-  border: 1px dashed var(--rule);
-  cursor: not-allowed;
-  pointer-events: none;
-  font-weight: 550;
-  font-size: 0.78rem;
-  line-height: 1.35;
-  border-radius: 0.5rem;
-  padding: 0.65rem 0.7rem;
-  white-space: normal;
-  width: 100%;
-}
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -728,7 +712,7 @@ span.btn-disabled {
   flex-direction: column;
   gap: 0.55rem;
 }
-.format-card > p { margin: 0; color: var(--muted-on-paper); }
+.format-card > p { margin: 0; color: var(--muted-on-paper); text-wrap: pretty; }
 .format-featured {
   border-color: var(--accent);
   box-shadow: 0 0 0 1px var(--accent);
@@ -742,7 +726,6 @@ span.btn-disabled {
   margin: 0;
   font-weight: 600;
 }
-.badge-soon { color: var(--muted-on-paper); }
 .badge-limited { color: #8A5A00; }
 .format-price {
   font-family: "Instrument Serif", Georgia, serif;
@@ -784,8 +767,7 @@ span.btn-disabled {
   box-shadow: 0 0 0 1px rgba(255, 176, 32, 0.28);
   background: #FFF8EC;
 }
-.tools-grid .format-card .btn,
-.tools-grid .format-card .btn-disabled {
+.tools-grid .format-card .btn {
   margin-top: auto;
 }
 
@@ -818,6 +800,7 @@ span.btn-disabled {
 .faq-list details p {
   margin: 0.7rem 0 0.25rem;
   color: var(--muted-on-paper);
+  text-wrap: pretty;
 }
 
 /* ----- Final CTA + footer ----- */
@@ -833,6 +816,7 @@ span.btn-disabled {
   font-size: 1.15rem;
   color: var(--muted-on-navy);
   margin: 1rem 0 1.6rem;
+  text-wrap: pretty;
 }
 .final-cta .hero-meta { margin-top: 1rem; }
 
@@ -853,7 +837,7 @@ span.btn-disabled {
   font-size: 1.25rem;
   margin-bottom: 0.7rem;
 }
-.site-footer p { margin: 0 0 0.35rem; }
+.site-footer p { margin: 0 0 0.35rem; text-wrap: pretty; }
 .site-footer a { color: var(--haze); text-decoration: none; }
 .site-footer a:hover { color: #fff; text-decoration: underline; }
 .footer-base {
