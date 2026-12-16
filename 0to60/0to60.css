@@ -40,14 +40,6 @@
   color: var(--muted-on-paper);
 }
 
-.qb-library {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
-  gap: 2.5rem;
-  align-items: start;
-}
-.qb-library > * { min-width: 0; }
-
 .qb060-page .book-links .btn {
   max-width: 100%;
   text-align: center;
@@ -72,48 +64,117 @@
   .qb060-page #book .book-links {
     width: 100%;
     max-width: none;
+    margin-inline: auto;
   }
 }
 
-.workbook-card {
-  background: #fff;
-  color: var(--ink);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  padding: 1.25rem 1.25rem 1.35rem;
+/* Workbook row: darker navy than the book section (#223778), same wrap. */
+.workbook-band {
+  background: #1A2C64;
+  color: #F4F7FB;
+  border-top: 3px solid #46DC78;
+  padding: 2.5rem 0 2.75rem;
 }
-.workbook-card h3 {
-  font-size: 1.45rem;
-  margin-bottom: 0.7rem;
-  color: var(--ink);
+.workbook-row {
+  display: grid;
+  grid-template-columns: minmax(14rem, 26rem) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
 }
-.workbook-card p { margin: 0 0 0.85rem; }
-.workbook-cover {
-  display: block;
-  width: min(100%, 11rem);
-  height: auto;
-  margin: 0 0 1rem;
-  border: 0;
-  border-radius: 2px;
-  background: transparent;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 8px 20px rgba(0, 0, 0, 0.12);
+.workbook-copy h3 {
+  margin: 0 0 0.7rem;
+  color: #F4F7FB;
+  font-size: 1.7rem;
+  text-wrap: balance;
 }
-.workbook-note {
-  color: var(--muted-on-paper);
-  font-size: 0.92rem;
+.workbook-copy p {
+  margin: 0 0 0.85rem;
+  color: #F4F7FB;
+  text-wrap: pretty;
 }
-.qb060-page .workbook-card .book-price-line {
-  color: #4A5160;
-  margin-bottom: 0.35rem;
+.workbook-band .book-price-line,
+.workbook-band .workbook-note {
+  color: #D6DCF0;
 }
-.qb060-page .btn-workbook[disabled],
-.qb060-page .btn-workbook:disabled {
+.workbook-note { font-size: 0.92rem; }
+.workbook-band .book-price-line { margin-bottom: 0.35rem; }
+.qb060-page.qb060-theme .workbook-band .btn-workbook[disabled],
+.qb060-page.qb060-theme .workbook-band .btn-workbook:disabled {
   opacity: 1;
   cursor: not-allowed;
-  width: 100%;
-  background: #E7E3D8;
-  color: #14171F;
-  border-color: #8A93A6;
+  width: auto;
+  max-width: 100%;
+  background: transparent;
+  color: #F4F7FB;
+  border-color: rgba(244, 247, 251, 0.85);
+}
+.qb060-page.qb060-theme .workbook-band .btn-workbook[disabled]:hover,
+.qb060-page.qb060-theme .workbook-band .btn-workbook:disabled:hover {
+  background: transparent;
+  color: #F4F7FB;
+  border-color: rgba(244, 247, 251, 0.85);
+}
+
+/* Cover upright on the right. Contents (7°) sits left of it so the contents
+   list shows. Lab 1.1 (12°) sits further left and higher so the lab table
+   shows past both. Offsets are in container-query width so the fan scales. */
+.workbook-stack {
+  position: relative;
+  width: min(100%, 28rem);
+  aspect-ratio: 100 / 112;
+  margin: 0;
+  container-type: inline-size;
+}
+.workbook-stack img {
+  position: absolute;
+  width: 54cqw;
+  height: auto;
+  aspect-ratio: 1010 / 1308;
+  object-fit: cover;
+  object-position: center;
+  border: 0;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+.workbook-cover {
+  z-index: 3;
+  left: 42cqw;
+  top: 28cqw;
+}
+.workbook-page-contents {
+  z-index: 2;
+  left: 16cqw;
+  top: 18cqw;
+  transform: rotate(-7deg);
+}
+.workbook-page-lab {
+  z-index: 1;
+  left: 8cqw;
+  top: 8cqw;
+  transform: rotate(-12deg);
+}
+
+/* Desktop workbook band: text on the left, fan on the right, pages
+   opening toward the outer edge. The book row above stays cover-left. */
+@media (min-width: 901px) {
+  .workbook-row {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 28rem);
+  }
+  .workbook-copy {
+    order: -1;
+    text-align: left;
+  }
+  .workbook-stack { justify-self: end; }
+  .workbook-cover { left: 4cqw; }
+  .workbook-page-contents {
+    left: 30cqw;
+    transform: rotate(7deg);
+  }
+  .workbook-page-lab {
+    left: 38cqw;
+    transform: rotate(12deg);
+  }
 }
 
 .qb060-page .hero-audience a {
@@ -147,9 +208,45 @@
   overflow-wrap: break-word;
 }
 
-@media (max-width: 980px) {
-  .qb-library { grid-template-columns: 1fr; }
-  .workbook-card { max-width: 28rem; }
+@media (max-width: 900px) {
+  .qb060-page #book .library-lead {
+    margin-inline: auto;
+    text-align: center;
+    text-wrap: pretty;
+  }
+  .qb060-page #book .book-cover { margin-inline: auto; }
+  .qb060-page #book .book-copy,
+  .qb060-page #book .section-head,
+  .qb060-page #book .book-price-line {
+    text-align: center;
+  }
+  .qb060-page #book h2 { text-wrap: balance; }
+  .qb060-page #book .book-copy p { text-wrap: pretty; }
+  .qb060-page #book .book-links { margin-inline: auto; }
+
+  .workbook-row {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 1.5rem;
+  }
+  .workbook-stack {
+    width: min(100%, 24rem);
+    margin-inline: auto;
+    /* The pages fan left, so the visual group sits a few pixels left of the box. */
+    transform: translateX(5px);
+  }
+  .workbook-copy {
+    width: 100%;
+    text-align: center;
+  }
+  .workbook-copy h3 { text-wrap: balance; }
+  .workbook-copy p { text-wrap: pretty; }
+  .qb060-page.qb060-theme .workbook-band .btn-workbook[disabled],
+  .qb060-page.qb060-theme .workbook-band .btn-workbook:disabled {
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+  }
 }
 
 @media (max-width: 720px) {
@@ -282,7 +379,6 @@
 .qb060-page.qb060-theme .metaphor-note {
   border-left-color: #46DC78;
 }
-.qb060-page.qb060-theme .workbook-card { border-top: 4px solid #46DC78; }
 .qb060-page.qb060-theme .outline-table td:nth-child(3)::before,
 .qb060-page.qb060-theme .outline-table td:nth-child(4)::before {
   color: #7CFFB2;

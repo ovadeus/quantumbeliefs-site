@@ -26,7 +26,7 @@
   <link rel="apple-touch-icon" href="/assets/logo-bgp.png">
   <link rel="stylesheet" href="/styles.css?v=20261124-linkedin-launch">
   <link rel="stylesheet" href="/linkedin/linkedin.css?v=20261126-audience8">
-  <link rel="stylesheet" href="/0to60/0to60.css?v=20261216-workbook">
+  <link rel="stylesheet" href="/0to60/0to60.css?v=20261216-workbook-flip">
 </head>
 <body class="linkedin-page qb060-page qb060-theme">
   <a class="skip-link" href="#signup">Skip to sign-up form</a>
@@ -265,8 +265,7 @@
     <section class="section section-paper" id="book" aria-labelledby="book-heading">
       <div class="wrap">
         <p class="library-lead">The course is free. The book and the 0 to 60 Companion Workbook are both recommended, not&nbsp;required.</p>
-        <div class="qb-library">
-          <div class="book-grid">
+        <div class="book-grid">
             <div class="book-cover">
               <img
                 src="/assets/cover-quantum-beliefs-web.jpg"
@@ -289,23 +288,49 @@
               <p class="book-price-line">Kindle $6.99 · Paperback $19.99 · Hardcover&nbsp;$34.99 · 464&nbsp;pages</p>
             </div>
           </div>
-          <aside class="workbook-card" id="workbook" aria-labelledby="workbook-heading">
-            <img
-              class="workbook-cover"
-              src="/assets/qb060-workbook-cover.webp"
-              srcset="/assets/qb060-workbook-cover.webp 600w, /assets/qb060-workbook-cover-2x.webp 1010w"
-              sizes="11rem"
-              width="1010"
-              height="1308"
-              alt="Quantum Beliefs 0 to 60 Student Workbook cover">
-            <h3 id="workbook-heading">0 to 60 Companion&nbsp;Workbook</h3>
-            <p>The paper companion for the four units, the labs, and the outside assignment. Recommended alongside the book, not required to take the&nbsp;course.</p>
-            <p class="book-price-line" id="workbook-price">On Amazon ·&nbsp;$8.99</p>
-            <p class="workbook-note">Estimated price. The Amazon page is not up&nbsp;yet.</p>
-            <!-- TODO(owner): Amazon purchase URL for the 0 to 60 Companion Workbook.
-                 Estimated price is $8.99 (owner, Dec 15, 2026). Do not point this control at a guessed Amazon link. -->
-            <button type="button" class="btn btn-workbook" disabled>Coming soon on&nbsp;Amazon</button>
-          </aside>
+      </div>
+    </section>
+
+    <section class="workbook-band" id="workbook" aria-labelledby="workbook-heading">
+      <div class="wrap">
+        <div class="workbook-row">
+            <div class="workbook-stack">
+              <img
+                class="workbook-cover"
+                src="/assets/qb060-workbook-cover.webp"
+                srcset="/assets/qb060-workbook-cover.webp 600w, /assets/qb060-workbook-cover-2x.webp 1010w"
+                sizes="(max-width: 900px) 68vw, 15rem"
+                width="1010"
+                height="1308"
+                alt="Quantum Beliefs 0 to 60 Student Workbook cover">
+              <img
+                class="workbook-page workbook-page-contents"
+                src="/assets/qb060-workbook-contents.webp"
+                srcset="/assets/qb060-workbook-contents.webp 600w, /assets/qb060-workbook-contents-2x.webp 974w"
+                sizes="(max-width: 900px) 68vw, 15rem"
+                width="974"
+                height="1264"
+                loading="lazy"
+                alt="Contents page of the Quantum Beliefs 0 to 60 Student Workbook">
+              <img
+                class="workbook-page workbook-page-lab"
+                src="/assets/qb060-workbook-lab.webp"
+                srcset="/assets/qb060-workbook-lab.webp 600w, /assets/qb060-workbook-lab-2x.webp 976w"
+                sizes="(max-width: 900px) 68vw, 15rem"
+                width="976"
+                height="1262"
+                loading="lazy"
+                alt="Lab 1.1 Question Clinic page from the Quantum Beliefs 0 to 60 Student Workbook">
+            </div>
+            <div class="workbook-copy">
+              <h3 id="workbook-heading">0 to 60 Companion&nbsp;Workbook</h3>
+              <p>The paper companion for the four units, the labs, and the outside assignment. Recommended alongside the book, not required to take the&nbsp;course.</p>
+              <p class="book-price-line" id="workbook-price">On Amazon ·&nbsp;$8.99</p>
+              <p class="workbook-note">Estimated price. The Amazon page is not up&nbsp;yet.</p>
+              <!-- TODO(owner): Amazon purchase URL for the 0 to 60 Companion Workbook.
+                   Estimated price is $8.99 (owner, Dec 15, 2026). Do not point this control at a guessed Amazon link. -->
+              <button type="button" class="btn btn-ghost btn-ghost-on-paper btn-workbook" disabled>Coming soon on&nbsp;Amazon</button>
+            </div>
         </div>
       </div>
     </section>
