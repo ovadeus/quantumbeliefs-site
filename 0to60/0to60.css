@@ -64,6 +64,7 @@
   .qb060-page #book .book-links {
     width: 100%;
     max-width: none;
+    margin-inline: auto;
   }
 }
 
@@ -154,6 +155,28 @@
   transform: rotate(-12deg);
 }
 
+/* Desktop workbook band: text on the left, fan on the right, pages
+   opening toward the outer edge. The book row above stays cover-left. */
+@media (min-width: 901px) {
+  .workbook-row {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 28rem);
+  }
+  .workbook-copy {
+    order: -1;
+    text-align: left;
+  }
+  .workbook-stack { justify-self: end; }
+  .workbook-cover { left: 4cqw; }
+  .workbook-page-contents {
+    left: 30cqw;
+    transform: rotate(7deg);
+  }
+  .workbook-page-lab {
+    left: 38cqw;
+    transform: rotate(12deg);
+  }
+}
+
 .qb060-page .hero-audience a {
   color: #B8FFD4;
   text-decoration: underline;
@@ -186,15 +209,43 @@
 }
 
 @media (max-width: 900px) {
+  .qb060-page #book .library-lead {
+    margin-inline: auto;
+    text-align: center;
+    text-wrap: pretty;
+  }
+  .qb060-page #book .book-cover { margin-inline: auto; }
+  .qb060-page #book .book-copy,
+  .qb060-page #book .section-head,
+  .qb060-page #book .book-price-line {
+    text-align: center;
+  }
+  .qb060-page #book h2 { text-wrap: balance; }
+  .qb060-page #book .book-copy p { text-wrap: pretty; }
+  .qb060-page #book .book-links { margin-inline: auto; }
+
   .workbook-row {
     grid-template-columns: 1fr;
-    justify-items: start;
+    justify-items: center;
     gap: 1.5rem;
   }
-  .workbook-stack { width: min(100%, 24rem); }
+  .workbook-stack {
+    width: min(100%, 24rem);
+    margin-inline: auto;
+    /* The pages fan left, so the visual group sits a few pixels left of the box. */
+    transform: translateX(5px);
+  }
+  .workbook-copy {
+    width: 100%;
+    text-align: center;
+  }
+  .workbook-copy h3 { text-wrap: balance; }
+  .workbook-copy p { text-wrap: pretty; }
   .qb060-page.qb060-theme .workbook-band .btn-workbook[disabled],
   .qb060-page.qb060-theme .workbook-band .btn-workbook:disabled {
     width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
   }
 }
 
