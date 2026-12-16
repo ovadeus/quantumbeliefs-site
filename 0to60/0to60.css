@@ -88,15 +88,40 @@
   color: var(--ink);
 }
 .workbook-card p { margin: 0 0 0.85rem; }
-.workbook-cover {
-  display: block;
-  width: min(100%, 11rem);
+/* Cover stays upright. Contents (5°) and Lab 1.1 (10°) fan out behind it.
+   The stack box is the rotated bounding box of an 11rem letter page, so the
+   fan stays inside the card and above the heading. */
+.workbook-stack {
+  position: relative;
+  width: min(100%, 13.7rem);
+  aspect-ratio: 13.7 / 16.35;
+  margin: 0 0 1.5rem;
+}
+.workbook-stack img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 80.3%;
   height: auto;
-  margin: 0 0 1rem;
+  aspect-ratio: 1010 / 1308;
+  object-fit: cover;
+  object-position: center;
   border: 0;
   border-radius: 2px;
-  background: transparent;
+  background: #fff;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+.workbook-cover {
+  z-index: 3;
+  transform: translate(-50%, -50%);
+}
+.workbook-page-contents {
+  z-index: 2;
+  transform: translate(-50%, -50%) rotate(5deg);
+}
+.workbook-page-lab {
+  z-index: 1;
+  transform: translate(-50%, -50%) rotate(10deg);
 }
 .workbook-note {
   color: var(--muted-on-paper);
