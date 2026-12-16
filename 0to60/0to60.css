@@ -40,14 +40,6 @@
   color: var(--muted-on-paper);
 }
 
-.qb-library {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
-  gap: 2.5rem;
-  align-items: start;
-}
-.qb-library > * { min-width: 0; }
-
 .qb060-page .book-links .btn {
   max-width: 100%;
   text-align: center;
@@ -75,33 +67,66 @@
   }
 }
 
-.workbook-card {
-  background: #fff;
-  color: var(--ink);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  padding: 1.25rem 1.25rem 1.35rem;
+/* Workbook row: darker navy than the book section (#223778), same wrap. */
+.workbook-band {
+  background: #1A2C64;
+  color: #F4F7FB;
+  border-top: 3px solid #46DC78;
+  padding: 2.5rem 0 2.75rem;
 }
-.workbook-card h3 {
-  font-size: 1.45rem;
-  margin-bottom: 0.7rem;
-  color: var(--ink);
+.workbook-row {
+  display: grid;
+  grid-template-columns: minmax(14rem, 26rem) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
 }
-.workbook-card p { margin: 0 0 0.85rem; }
-/* Cover stays upright. Contents (5°) and Lab 1.1 (10°) fan out behind it.
-   The stack box is the rotated bounding box of an 11rem letter page, so the
-   fan stays inside the card and above the heading. */
+.workbook-copy h3 {
+  margin: 0 0 0.7rem;
+  color: #F4F7FB;
+  font-size: 1.7rem;
+  text-wrap: balance;
+}
+.workbook-copy p {
+  margin: 0 0 0.85rem;
+  color: #F4F7FB;
+  text-wrap: pretty;
+}
+.workbook-band .book-price-line,
+.workbook-band .workbook-note {
+  color: #D6DCF0;
+}
+.workbook-note { font-size: 0.92rem; }
+.workbook-band .book-price-line { margin-bottom: 0.35rem; }
+.qb060-page.qb060-theme .workbook-band .btn-workbook[disabled],
+.qb060-page.qb060-theme .workbook-band .btn-workbook:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+  width: auto;
+  max-width: 100%;
+  background: transparent;
+  color: #F4F7FB;
+  border-color: rgba(244, 247, 251, 0.85);
+}
+.qb060-page.qb060-theme .workbook-band .btn-workbook[disabled]:hover,
+.qb060-page.qb060-theme .workbook-band .btn-workbook:disabled:hover {
+  background: transparent;
+  color: #F4F7FB;
+  border-color: rgba(244, 247, 251, 0.85);
+}
+
+/* Cover upright on the right. Contents (7°) sits left of it so the contents
+   list shows. Lab 1.1 (12°) sits further left and higher so the lab table
+   shows past both. Offsets are in container-query width so the fan scales. */
 .workbook-stack {
   position: relative;
-  width: min(100%, 13.7rem);
-  aspect-ratio: 13.7 / 16.35;
-  margin: 0 0 1.5rem;
+  width: min(100%, 28rem);
+  aspect-ratio: 100 / 112;
+  margin: 0;
+  container-type: inline-size;
 }
 .workbook-stack img {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 80.3%;
+  width: 54cqw;
   height: auto;
   aspect-ratio: 1010 / 1308;
   object-fit: cover;
@@ -113,32 +138,20 @@
 }
 .workbook-cover {
   z-index: 3;
-  transform: translate(-50%, -50%);
+  left: 42cqw;
+  top: 28cqw;
 }
 .workbook-page-contents {
   z-index: 2;
-  transform: translate(-50%, -50%) rotate(5deg);
+  left: 16cqw;
+  top: 18cqw;
+  transform: rotate(-7deg);
 }
 .workbook-page-lab {
   z-index: 1;
-  transform: translate(-50%, -50%) rotate(10deg);
-}
-.workbook-note {
-  color: var(--muted-on-paper);
-  font-size: 0.92rem;
-}
-.qb060-page .workbook-card .book-price-line {
-  color: #4A5160;
-  margin-bottom: 0.35rem;
-}
-.qb060-page .btn-workbook[disabled],
-.qb060-page .btn-workbook:disabled {
-  opacity: 1;
-  cursor: not-allowed;
-  width: 100%;
-  background: #E7E3D8;
-  color: #14171F;
-  border-color: #8A93A6;
+  left: 8cqw;
+  top: 8cqw;
+  transform: rotate(-12deg);
 }
 
 .qb060-page .hero-audience a {
@@ -172,9 +185,17 @@
   overflow-wrap: break-word;
 }
 
-@media (max-width: 980px) {
-  .qb-library { grid-template-columns: 1fr; }
-  .workbook-card { max-width: 28rem; }
+@media (max-width: 900px) {
+  .workbook-row {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 1.5rem;
+  }
+  .workbook-stack { width: min(100%, 24rem); }
+  .qb060-page.qb060-theme .workbook-band .btn-workbook[disabled],
+  .qb060-page.qb060-theme .workbook-band .btn-workbook:disabled {
+    width: 100%;
+  }
 }
 
 @media (max-width: 720px) {
@@ -307,7 +328,6 @@
 .qb060-page.qb060-theme .metaphor-note {
   border-left-color: #46DC78;
 }
-.qb060-page.qb060-theme .workbook-card { border-top: 4px solid #46DC78; }
 .qb060-page.qb060-theme .outline-table td:nth-child(3)::before,
 .qb060-page.qb060-theme .outline-table td:nth-child(4)::before {
   color: #7CFFB2;
