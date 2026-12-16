@@ -53,6 +53,28 @@
   text-align: center;
 }
 
+/* Book-section buy buttons share one column: identical width, centered labels.
+   Desktop caps at the longest label (about 30rem). Mobile is full width. */
+.qb060-page #book .book-links {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  width: fit-content;
+  max-width: min(30rem, 100%);
+}
+.qb060-page #book .book-links .btn {
+  width: 100%;
+  max-width: none;
+  justify-content: center;
+  text-align: center;
+}
+@media (max-width: 768px) {
+  .qb060-page #book .book-links {
+    width: 100%;
+    max-width: none;
+  }
+}
+
 .workbook-card {
   background: #fff;
   color: var(--ink);
